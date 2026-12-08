@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.sif
+*.bak
+logs/
+results/
+runs/
+wandb/
+.DS_Store
+data/*.json
+!data/IAD-LR-7.6K.json

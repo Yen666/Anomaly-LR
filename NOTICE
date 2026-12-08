@@ -1,0 +1,41 @@
+Anomaly-LR
+Copyright 2026 Jaron Yeh, Yen-Wei Chang, Jiang Liu, Shao-Yuan Lo
+
+This product includes software developed as part of the Latent Visual Reasoning (LVR)
+project, available at https://github.com/VincentLeebang/lvr and licensed under the
+Apache License, Version 2.0.
+
+Portions of this repository are unmodified or lightly modified copies of that work.
+In accordance with Section 4(b) of the Apache License, the following files carry
+modifications made by the authors of Anomaly-LR:
+
+  src/dataset/__init__.py
+  src/dataset/data_utils.py
+  src/dataset/dpo_dataset.py                (added)
+  src/dataset/grpo_dataset.py               (added)
+  src/dataset/lvr_sft_dataset.py            bbox -> visual-token mapping for defect regions
+  src/model/qwen_lvr_model.py               fixed-budget latent rollout at inference
+  src/params.py                             loss_lvr_fct / loss_lvr_lambda options
+  src/params_vanilla.py
+  src/s3_checkpoints_lvr.py
+  src/train/monkey_patch_forward_lvr.py     latent-position teacher forcing
+  src/train/reward_funcs.py
+  src/trainer/__init__.py
+  src/trainer/dpo_trainer.py                (added)
+  src/trainer/grpo_trainer.py
+  src/trainer/lvr_trainer.py                cosine (directional) reconstruction loss
+  src/trainer/sft_trainer.py                (added)
+  README.md
+  environment.yaml
+
+The principal change introduced by Anomaly-LR is the replacement of the L2 latent
+reconstruction objective with a cosine (directional) objective, together with a
+three-phase assistant target in which a global textual reasoning trace precedes the
+latent segment. See the paper for details.
+
+Everything under evaluation/, analysis/ and scripts/ was written by the authors of
+Anomaly-LR, except scripts/zero2.json and scripts/zero3.json, which are unmodified
+copies of the DeepSpeed configurations shipped with LVR.
+
+The MMAD benchmark (https://github.com/jam-cc/MMAD) and the Real-IAD dataset are the
+property of their respective authors and are not redistributed here.
